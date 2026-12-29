@@ -935,3 +935,108 @@ body.page-calculator main {
   background: #D90000;
   transform: scale(1.06);
 }
+
+/* ---------- 10. Calculator: standard banner and closing CTA ---------- */
+body.page-calculator #main .calc > section.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 96px max(32px, calc((100% - 1200px) / 2)) 80px;
+  border: 0;
+  background-color: var(--d5-olive);
+  background-image: url(../img/amp-mark.svg);
+  background-repeat: no-repeat;
+  background-size: min(760px, 62vw) auto;
+  background-position: right max(-80px, calc(50% - 720px)) center;
+  color: #FFFFFF;
+}
+body.page-calculator #main .calc > section.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--d5-olive);
+  opacity: 0.92;
+}
+body.page-calculator #main .calc > section.hero h1 {
+  margin: 20px 0 0;
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+body.page-calculator #main .calc > section.hero .eyebrow {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+body.page-calculator #main .calc > section.hero .hero-aside {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 32px;
+  color: #FFFFFF;
+}
+body.page-calculator #main .calc > section.hero .hero-aside h2 {
+  color: #FFFFFF;
+}
+body.page-calculator #main .calc > section.hero .hero-aside p,
+body.page-calculator #main .calc > section.hero .hero-aside p b {
+  color: #FFFFFF !important;
+}
+body.page-calculator #main .calc > section.hero .hero-aside p {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+}
+body.page-calculator #main .calc > section.hero a.btn-hero {
+  margin-top: 12px;
+  border-radius: 4px;
+  background: var(--d5-parch);
+  color: var(--d5-ink);
+  box-shadow: none;
+}
+body.page-calculator #main .calc > section.hero a.btn-hero:hover {
+  background: #FFFFFF;
+  color: var(--d5-ink);
+  transform: none;
+}
+body.page-calculator #main .calc > section.hero a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  body.page-calculator #main .calc > section.hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 64px 24px 56px;
+    background-size: 360px auto;
+    background-position: right -90px top 24px;
+  }
+  body.page-calculator #main .calc > section.hero h1 {
+    margin-top: 16px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+  body.page-calculator #main .calc > section.hero .hero-aside {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  body.page-calculator #main .calc > section.hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

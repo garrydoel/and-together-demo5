@@ -191,6 +191,26 @@ def cta_band(body, R, slug=""):
         return body + cta_html + (trailing if trailing.strip() else "")
     return body.rstrip() + "\n" + cta_html
 
+def calculator_full_width_bands(body):
+    # Lift only the calculator's title banner and closing CTA out of its narrow wrapper.
+    start = '<div class="calc"><div class="calc-main"><section class="hero"'
+    assert body.count(start) == 1
+    body = body.replace(start, '<div class="calc"><section class="hero"', 1)
+    a = body.index('<section class="hero"')
+    e = body.index('</section>', a) + len('</section>')
+    body = body[:e] + '<div class="calc-main">' + body[e:]
+    a = body.index('<section class="d5-foot-cta"')
+    e = body.index('</section>', a) + len('</section>')
+    cta = body[a:e]
+    rest = body[e:]
+    assert rest.startswith('</div><div class="footer">'), rest[:100]
+    d = len('</div>')
+    end = rest.index('</div>', d) + len('</div>')
+    disclaimer = rest[d:end]
+    assert rest[end:end + 6] == '</div>'
+    rest = rest[end + 6:]
+    return body[:a] + '</div></div>\n' + cta + '\n<div class="calc">' + disclaimer + '</div>' + rest
+
 def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", body_html=None):
     # body_html (T-174): page body passed in by a generator (build/generate_video_pages.py) instead of build/pages/<slug>.html.
     depth = outdir.count("/") + 1 if outdir else 0
@@ -200,6 +220,8 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", bo
         body_html = (PAGES / f"{slug}.html").read_text(encoding="utf-8")
     body = body_html.replace("{{R}}", R).replace("{{HOME}}", HOME)
     body = cta_band(body, R, slug)
+    if slug == "calculator":
+        body = calculator_full_width_bands(body)
     html = f'''<!doctype html>
 <html lang="en-GB">
 <head>
