@@ -126,6 +126,95 @@
   </div>
 </section>
 <section class="d5-foot-cta" aria-label="Book an introductory call"><div class="d5-foot-cta-bg" aria-hidden="true"><picture><source srcset="../assets/img/hero-mountains-1920.webp" type="image/webp"><img src="../assets/img/hero-mountains-1920.jpg" alt="" width="1920" height="1452" decoding="async"></picture></div><div class="wrap"><div class="d5-foot-cta-box"><p class="d5-foot-cta-eyebrow">Start the conversation</p><h2>Know exactly what you’ll pay<br> before any work starts.</h2><p class="d5-foot-cta-sub">Fees shown here are VAT-exempt. Exact fees and VAT treatment are confirmed in your client agreement before any work starts.</p><div class="d5-foot-cta-acts"><a class="d5-foot-cta-btn" href="../contact/">Book your introductory call <span aria-hidden="true">›</span></a></div><p class="d5-foot-cta-micro">No jargon · No sales pitch · No obligation</p></div></div></section>
+
+<div class="of-modal-scrim" id="fee-calc-modal" role="dialog" aria-modal="true" aria-labelledby="calc-h" hidden>
+  <div class="of-modal-card">
+    <div class="of-modal-top">
+      <span class="of-modal-pill">Worked fee examples &middot; Fees matter.</span>
+      <div class="of-modal-top-r">
+        <span class="of-modal-hint">Esc to close</span>
+        <button type="button" class="of-modal-close" data-close-fee-calc aria-label="Close fee calculator">&times; Close</button>
+      </div>
+    </div>
+    <div class="of-modal-body">
+      <div class="of-modal-head">
+        <p class="of-eyebrow">Worked fee examples</p>
+        <h2 class="of-h2" id="calc-h">Fees matter.</h2>
+        <p class="of-lead">Small differences today compound into huge differences over time.</p>
+      </div>
+      <form id="ofh-fee-calc" aria-labelledby="calc-h" action="#worked-fee-examples" novalidate>
+        <div class="of-modal-grid">
+          <div class="of-calc-inputs-card">
+            <div class="of-calc-form">
+              <div class="of-field">
+                <label for="ofh-fc-amount">Starting amount (&pound;)</label>
+                <input id="ofh-fc-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="500,000" aria-describedby="ofh-fc-amount-hint">
+                <span class="of-hint" id="ofh-fc-amount-hint">&pound;1,000 to &pound;100,000,000</span>
+              </div>
+              <div class="of-field">
+                <label for="ofh-fc-years">Timeframe (years)</label>
+                <input id="ofh-fc-years" name="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="20" aria-describedby="ofh-fc-years-hint">
+                <span class="of-hint" id="ofh-fc-years-hint">1 to 50 years</span>
+              </div>
+            </div>
+          </div>
+          <output id="ofh-fc-out" for="ofh-fc-amount ofh-fc-years" aria-live="polite">
+            <p class="of-out-summary">&pound;<span data-fc="amount">500,000</span> over <span data-fc="years">20</span> <span data-fc="years-unit">years</span></p>
+            <div class="of-out-row">
+              <div class="of-out-row-top">
+                <span class="of-out-lab">1% total ongoing fee</span>
+                <span class="of-out-val">&pound;<span data-fc="v1">1,603,568</span></span>
+              </div>
+              <span class="of-bar-bg" aria-hidden="true"><i style="width:100%" data-fc="b1"></i></span>
+            </div>
+            <div class="of-out-row of-out-ind">
+              <div class="of-out-row-top">
+                <span class="of-out-lab">1.67% industry average</span>
+                <span class="of-out-val">&pound;<span data-fc="v2">1,412,576</span></span>
+              </div>
+              <span class="of-bar-bg" aria-hidden="true"><i style="width:88.09%" data-fc="b2"></i></span>
+            </div>
+            <div class="of-diff-box">
+              <p class="of-diff-lab">Difference</p>
+              <p class="of-diff-val">&pound;<span data-fc="diff">190,992</span></p>
+            </div>
+            <div class="of-chart-wrap">
+              <div class="of-chart-head">
+                <span class="of-chart-title">Projected compounding growth (7% pa gross)</span>
+                <div class="of-chart-legend">
+                  <span><i class="of-dot-us" aria-hidden="true"></i>1% total fee</span>
+                  <span><i class="of-dot-ind" aria-hidden="true"></i>1.67% industry avg</span>
+                </div>
+              </div>
+              <svg id="ofh-fc-chart" class="of-chart-svg" viewBox="0 0 540 136" role="img" aria-label="Compounding growth comparison from year 0 to year 20 between 1% total ongoing fee and 1.67% industry average"></svg>
+            </div>
+          </output>
+        </div>
+        <p class="of-modal-assume">Illustrative. Assumes a 7% annual return, less a total ongoing fee of 1% or 1.67% (industry average) each year. <span class="of-ph">[industry figure subject to source verification]</span></p>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="of-modal-scrim offaq-scrim" id="offaq-modal" role="dialog" aria-modal="true" aria-labelledby="offaq-h" hidden>
+  <div class="of-modal-card offaq-card">
+    <div class="of-modal-top">
+      <span class="of-modal-pill">Money &amp; fees &middot; FAQs</span>
+      <div class="of-modal-top-r"><span class="of-modal-hint">Esc to close</span>
+        <button type="button" class="of-modal-close" data-close-faqs-modal aria-label="Close fees FAQs">&times; Close</button></div>
+    </div>
+    <div class="of-modal-body offaq-body">
+      <div class="offaq-head"><h2 class="of-h2" id="offaq-h">Money and fees</h2><p class="offaq-intro">What you pay, and what we never sell you.</p></div>
+      <div class="offaq-list">
+        <div class="offaq-item"><h3 class="offaq-q">How much does it cost to work with you?</h3><div class="offaq-a"><p>We charge nothing to build your financial plan. Our implementation and ongoing advice fees are fair, transparent and significantly below industry average. For most clients, total costs — including platform and fund fees — are around 1% per year.</p><p>You can find more detail on our <a href="../our-fees/">Fees</a> page.</p></div></div>
+        <div class="offaq-item"><h3 class="offaq-q">Why no fees for plan creation?</h3><div class="offaq-a"><p>Our pricing model is designed to remove the barriers that stop people from getting the advice they need.</p><p>We charge £0 to build your financial plan. Why? Because we’ve seen what happens when people are put off by fees. They delay, they avoid, and this friction could damage your future – and we want no part of it. We believe nobody should miss out on life-changing advice due to cost.</p></div></div>
+        <div class="offaq-item"><h3 class="offaq-q">Will you just sell me investment products?</h3><div class="offaq-a">Absolutely not. We’re completely independent and have no ties to any products or providers. We don’t earn commissions or push financial products. Our only priority is helping you make smart, long-term decisions — for your business and your life.</div></div>
+        <div class="offaq-item"><h3 class="offaq-q">How do you differ from private banks?</h3><div class="offaq-a"><p>We’ve worked with all the major global private banks during our time at Vanguard — so we know exactly how they operate. When we built &amp;together, we set out to design something better.</p><p>Here’s how we’re different:</p><ul><li>Full financial planning, not just investments — we connect your life, business and money in one joined-up plan.</li><li>Truly independent advice — we search the whole market, not just in-house products.</li><li>Simple, disciplined investing — we focus on strategies that work, not complexity for its own sake.</li><li>Low, transparent fees — so more of your money works for you, not your adviser.</li><li>Owner-led, founder-focused — you get advisers who’ve lived your challenges and are invested in your success.</li></ul><p>If you’re speaking to a private bank, ask them how they stack up in each of these areas.</p><p>Banks are designed to serve the bank. We are designed to serve you.</p></div></div>
+        <div class="offaq-item"><h3 class="offaq-q">What about crypto/private equity?</h3><div class="offaq-a">We exclude both – our view is that these asset classes are too speculative for core wealth. Data shows they destroy more value than they create.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/our-fees-modal.js?v=c6398625" defer></script>
 </main>
 <footer class="site-footer"><div class="wrap fgrid"><a class="logo" href="../"><img src="../assets/img/04-logo-olive.svg" alt="&amp;together" width="116" height="28"></a><nav class="fnav" aria-label="Footer"><ul class="flinks"><li><a href="../about-you/">About you</a></li><li><a href="../our-story/">Our story</a></li><li><a href="../our-team/">Our team</a></li><li><a href="../our-approach/">Our approach</a></li><li><a href="../our-fees/">Our fees</a></li><li><a href="../faqs/">FAQs</a></li><li><a href="../calculator/">Calculator</a></li><li><a href="../insights/">&amp;insights</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
 <div class="fmeta"><p class="email">hello@and-together.co.uk</p><ul class="legal"><li><a href="#" aria-disabled="true">Privacy</a></li><li><a href="#" aria-disabled="true">Complaints</a></li><li><a href="#" aria-disabled="true">Instagram</a></li></ul></div>

@@ -171,6 +171,7 @@ def cta_band(body, R, slug=""):
                 if pm:
                     sub_text = pm.group(1).strip()
                 replaced = True
+                trailing = body[b:]
                 body = body[:a].rstrip() + "\n"
     cta_html = (
         f'<section class="d5-foot-cta" aria-label="Book an introductory call">'
@@ -186,7 +187,8 @@ def cta_band(body, R, slug=""):
         f'</div></div></section>'
     )
     if replaced:
-        return body + cta_html
+        # Keep everything that followed the closing section (modals, scripts, wrapper closing tags).
+        return body + cta_html + (trailing if trailing.strip() else "")
     return body.rstrip() + "\n" + cta_html
 
 def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", body_html=None):
