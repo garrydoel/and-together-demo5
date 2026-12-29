@@ -60,7 +60,7 @@ SITE = [
     ("about-you-previous", "about-you-previous", "About you (previous version) – &amp;together (Demo)", "aboutyou",
      "We specialise in helping creative entrepreneurs turn business success into personal financial freedom.", False, "", "page-about-you"),
     # Retirement calculator (T-147, Garry 17 Dec 2026): source demo3/calculator-source/index.html, Demo3 header/footer, styles scoped under .calc
-    ("calculator", "calculator", "When Can I Stop Working? | &amp;together", "calculator",
+    ("calculator", "calculator", "When Can I Stop Working? – &amp;together (Demo)", "calculator",
      "See how your money might last through retirement.", False,
      '<link rel="stylesheet" href="../assets/css/calculator.css">'),
     ("contact", "contact", "Book your 15-minute call – &amp;together (Demo)", "contact",
@@ -142,27 +142,52 @@ def footer(R, HOME, credit=""):
 '''
 
 
-# Closing band, site-wide (Garry 13 Dec 2026 15:47 UK "oh no, this one is much much better"): the last .dark.breather of every
-# page gets the mountain photo (fading in from the right), a short olive rule above its heading, and the existing
-# "No jargon, no sales pitch" tick line as two outlined tick chips. Headings, buttons, links and wording stay as they are.
-CTA_IMG = ('<div class="cta-img" aria-hidden="true"><picture><source srcset="{R}assets/img/hero-mountains-1920.webp" type="image/webp">'
-           '<img src="{R}assets/img/hero-mountains-1920.jpg" alt="" width="1920" height="1452" loading="lazy" decoding="async"></picture></div>')
-def cta_band(body, R):
+# Demo 5 standard closing band, site-wide: mountain-range image + terracotta orange CTA box ("Book your introductory call")
+D5_CTA_BG = ('<div class="d5-foot-cta-bg" aria-hidden="true"><picture>'
+             '<source srcset="{R}assets/img/hero-mountains-1920.webp" type="image/webp">'
+             '<img src="{R}assets/img/hero-mountains-1920.jpg" alt="" width="1920" height="1452" decoding="async">'
+             '</picture></div>')
+def cta_band(body, R, slug=""):
+    cta_href = "#booking" if slug == "contact" else f"{R}contact/"
+    default_h = "Ready to talk about your future?"
+    default_sub = "Start with an informal, no-obligation conversation to see whether &amp;together is right for you."
     starts = [m.start() for m in re.finditer(r'<section\b', body)]
-    if not starts: return body
-    a = starts[-1]
-    b = body.index('</section>', a) + len('</section>')
-    sec = body[a:b]
-    m = re.match(r'<section class="(dark breather[^"]*)"', sec)
-    if not m: return body
-    sec = sec.replace(m.group(0), '<section class="' + m.group(1) + ' cta-band"', 1)
-    gt = sec.index('>') + 1
-    sec = sec[:gt] + CTA_IMG.replace('{R}', R) + sec[gt:]
-    h = re.search(r'<h2\b', sec)
-    if h: sec = sec[:h.start()] + '<span class="cta-rule" aria-hidden="true"></span>' + sec[h.start():]
-    sec = sec.replace('<div class="ticks"><span>No jargon, no sales pitch</span></div>',
-                      '<div class="ticks cta-chips"><span>No jargon</span><span>No sales pitch</span></div>')
-    return body[:a] + sec + body[b:]
+    replaced = False
+    h_text = default_h
+    sub_text = default_sub
+    if starts:
+        a = starts[-1]
+        end_idx = body.find('</section>', a)
+        if end_idx != -1:
+            b = end_idx + len('</section>')
+            sec = body[a:b]
+            m = re.match(r'<section[^>]*class="([^"]*)"', sec)
+            cls = m.group(1) if m else ""
+            if any(k in cls for k in ("dark breather", "d4-cta-band", "d4-cta-card-sec", "closing")):
+                hm = re.search(r'<h2[^>]*>([\s\S]*?)</h2>', sec)
+                if hm:
+                    h_text = hm.group(1).strip()
+                pm = re.search(r'<p[^>]*class="(?:d4-cta-sub|lead|sub)"[^>]*>([\s\S]*?)</p>', sec)
+                if pm:
+                    sub_text = pm.group(1).strip()
+                replaced = True
+                body = body[:a].rstrip() + "\n"
+    cta_html = (
+        f'<section class="d5-foot-cta" aria-label="Book an introductory call">'
+        f'{D5_CTA_BG.replace("{R}", R)}'
+        f'<div class="wrap"><div class="d5-foot-cta-box">'
+        f'<p class="d5-foot-cta-eyebrow">Start the conversation</p>'
+        f'<h2>{h_text}</h2>'
+        f'<p class="d5-foot-cta-sub">{sub_text}</p>'
+        f'<div class="d5-foot-cta-acts">'
+        f'<a class="d5-foot-cta-btn" href="{cta_href}">Book your introductory call <span aria-hidden="true">›</span></a>'
+        f'</div>'
+        f'<p class="d5-foot-cta-micro">No jargon · No sales pitch · No obligation</p>'
+        f'</div></div></section>'
+    )
+    if replaced:
+        return body + cta_html
+    return body.rstrip() + "\n" + cta_html
 
 def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", body_html=None):
     # body_html (T-174): page body passed in by a generator (build/generate_video_pages.py) instead of build/pages/<slug>.html.
@@ -172,7 +197,7 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", bo
     if body_html is None:
         body_html = (PAGES / f"{slug}.html").read_text(encoding="utf-8")
     body = body_html.replace("{{R}}", R).replace("{{HOME}}", HOME)
-    body = cta_band(body, R)
+    body = cta_band(body, R, slug)
     html = f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -186,6 +211,8 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", bo
 <link rel="stylesheet" href="{R}assets/css/site.css">
 <script src="{R}assets/js/site.js" defer></script>
 {extra_head}
+<link rel="stylesheet" href="{R}assets/css/demo5.css">
+<script src="{R}assets/js/demo5.js" defer></script>
 </head>
 <body class="page-{slug}{(" " + bodycls) if bodycls else ""}{MW_CLASS if slug in MW else ''}">
 {header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
@@ -222,7 +249,7 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls="", bo
                    # T-174: the 8 #latest video pages at /insights/videos/<slug>/ (only those pages link it)
                    "assets/css/video-page.css",
                    # T-176/T-177/T-178: /our-approach/ plan body, Variant B stage bar and portfolio body (only that page links it)
-                   "assets/css/our-approach-v2.css"):
+                   "assets/css/our-approach-v2.css", "assets/css/demo4.css", "assets/js/demo4.js", "assets/css/demo5.css", "assets/js/demo5.js"):
         _va = hashlib.md5((ROOT / _asset).read_bytes()).hexdigest()[:8]
         html = re.sub(r'(' + re.escape(_asset) + r')(\?v=[0-9a-f]+)?"', lambda m, _va=_va: m.group(1) + "?v=" + _va + '"', html)
     _vj = hashlib.md5((ROOT / "assets/js/calculator.js").read_bytes()).hexdigest()[:8]
